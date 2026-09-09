@@ -1,0 +1,31 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs / local data
+*.log
+.env
+.env.*
+
+# Archives / generated artifacts
+*.zip
+*.tar
+*.gz
+
+# Dependency / build output
+vendor/
+node_modules/
+dist/
+build/
+coverage/
+
+# WordPress local/runtime files
+wp-content/uploads/
+wp-config.php
+
+# Temporary files
+*.tmp
+*.bak
