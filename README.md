@@ -34,3 +34,8 @@ Before production deployment, test:
 ## Uninstall behavior
 
 Uninstalling the plugin does not delete wallet balances or transaction history. The wallet tables are intentionally retained so financial records are not accidentally destroyed.
+
+
+## 1.2.3
+
+- Successful SR Wallet payments now set the order status to Completed immediately.

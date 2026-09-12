@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3
+
+- Successful SR Wallet payments now set the order status to Completed immediately.
+
 ## 1.2.1
 
 - Changed uninstall behavior to retain wallet balances and transaction history.

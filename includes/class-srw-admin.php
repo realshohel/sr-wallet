@@ -10,6 +10,7 @@ final class SRW_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ) );
 		add_action( 'admin_post_srw_adjust_wallet', array( __CLASS__, 'handle_adjustment' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'maybe_show_notice' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 	}
 
 	public static function add_menu() {
@@ -21,6 +22,19 @@ final class SRW_Admin {
 			array( __CLASS__, 'render_page' ),
 			'dashicons-money-alt',
 			56
+		);
+	}
+
+	public static function enqueue_assets( $hook_suffix ) {
+		if ( 'toplevel_page_srw-wallet' !== $hook_suffix ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'srw-admin',
+			SRW_URL . 'assets/css/admin.css',
+			array(),
+			SRW_VERSION
 		);
 	}
 
@@ -40,11 +54,11 @@ final class SRW_Admin {
 
 		$recent = SRW_Wallet::get_recent_transactions( 25 );
 		?>
-		<div class="wrap">
+		<div class="wrap srw-admin-wrap">
 			<h1><?php echo esc_html__( 'SR Wallet', 'sr-wallet' ); ?></h1>
 			<p><?php echo esc_html__( 'Manual wallet management only. No customer top-up, automatic refund, bonus, affiliate, or automatic credit is performed by this plugin.', 'sr-wallet' ); ?></p>
 
-			<div style="background:#fff;border:1px solid #dcdcde;padding:20px;margin:20px 0;max-width:760px;">
+			<div class="srw-admin-card srw-admin-card-form">
 				<h2 style="margin-top:0;"><?php echo esc_html__( 'Add / Deduct Wallet Balance', 'sr-wallet' ); ?></h2>
 
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -55,7 +69,7 @@ final class SRW_Admin {
 						<tr>
 							<th scope="row"><label for="srw_user_id"><?php echo esc_html__( 'Customer', 'sr-wallet' ); ?></label></th>
 							<td>
-								<select name="user_id" id="srw_user_id" required style="min-width:360px;max-width:100%;">
+								<select name="user_id" id="srw_user_id" class="srw-admin-select" required>
 									<option value=""><?php echo esc_html__( 'Select customer', 'sr-wallet' ); ?></option>
 									<?php foreach ( $users as $user ) : ?>
 										<option value="<?php echo esc_attr( $user->ID ); ?>">
@@ -67,7 +81,7 @@ final class SRW_Admin {
 						</tr>
 						<tr>
 							<th scope="row"><label for="srw_amount"><?php echo esc_html__( 'Amount', 'sr-wallet' ); ?></label></th>
-							<td><input type="number" name="amount" id="srw_amount" step="0.01" min="0.01" required class="regular-text"></td>
+							<td><input type="number" name="amount" id="srw_amount" step="0.01" min="0.01" required class="srw-admin-amount"></td>
 						</tr>
 						<tr>
 							<th scope="row"><?php echo esc_html__( 'Action', 'sr-wallet' ); ?></th>
@@ -79,7 +93,7 @@ final class SRW_Admin {
 						</tr>
 						<tr>
 							<th scope="row"><label for="srw_reason"><?php echo esc_html__( 'Reason', 'sr-wallet' ); ?></label></th>
-							<td><textarea name="reason" id="srw_reason" rows="4" class="large-text" maxlength="255" required></textarea></td>
+							<td><textarea name="reason" id="srw_reason" rows="4" class="srw-admin-textarea" maxlength="255" required></textarea></td>
 						</tr>
 					</table>
 
@@ -87,7 +101,7 @@ final class SRW_Admin {
 				</form>
 			</div>
 
-			<div style="background:#fff;border:1px solid #dcdcde;padding:20px;margin:20px 0;overflow:auto;">
+			<div class="srw-admin-card srw-admin-card-transactions">
 				<h2 style="margin-top:0;"><?php echo esc_html__( 'Recent Wallet Transactions', 'sr-wallet' ); ?></h2>
 				<table class="widefat striped">
 					<thead>

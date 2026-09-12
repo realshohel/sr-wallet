@@ -3,7 +3,7 @@
  * Plugin Name: SR Wallet
  * Plugin URI: https://shohelranaweb.com/
  * Description: Secure manual wallet credit/debit with WooCommerce Wallet checkout payment.
- * Version: 1.2.1
+ * Version: 1.2.3
  * Author: Shohel Rana Web
  * Author URI: https://shohelranaweb.com/
  * Requires at least: 6.5
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SRW_VERSION', '1.2.1' );
+define( 'SRW_VERSION', '1.2.3' );
 define( 'SRW_FILE', __FILE__ );
 define( 'SRW_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SRW_URL', plugin_dir_url( __FILE__ ) );

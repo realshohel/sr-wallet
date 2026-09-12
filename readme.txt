@@ -4,7 +4,7 @@ Tags: woocommerce, wallet, store credit, payment gateway
 Requires at least: 6.5
 Requires PHP: 7.4
 Requires WooCommerce: 7.9
-Stable tag: 1.2.1
+Stable tag: 1.2.3
 License: GPL-2.0-or-later
 
 Secure, manual-only WooCommerce wallet system.
@@ -55,7 +55,13 @@ The plugin declares WooCommerce HPOS compatibility. Checkout Block support is in
 
 Thoroughly test on staging/local WordPress before production deployment, especially after WordPress or WooCommerce major updates.
 
-== 1.2.1 ==
+= = 1.2.3 =
+* Successful SR Wallet payments now set the order status to Completed immediately.
+
+= = 1.2.2 =
+* Admin UI styles are now scoped to the SR Wallet screen to prevent theme/plugin CSS leakage.
+
+= 1.2.1 ==
 
 - Hardened concurrent order-debit handling by locking the wallet row before checking for an existing order debit.
 - Added amount-mismatch protection for repeated wallet payment attempts.

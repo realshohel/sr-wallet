@@ -1,5 +1,7 @@
 # SR Wallet Release Checklist
 
+Current release: v1.2.3
+
 ## Static checks
 
 - PHP syntax lint passes for every PHP file.

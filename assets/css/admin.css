@@ -1,0 +1,80 @@
+/* SR Wallet admin-only styles. Loaded only on the SR Wallet admin screen. */
+.srw-admin-wrap .srw-admin-card {
+    max-width: 960px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    padding: 20px;
+    margin: 20px 0;
+    box-sizing: border-box;
+}
+
+.srw-admin-wrap .srw-admin-card-form {
+    max-width: 860px;
+}
+
+.srw-admin-wrap .srw-admin-card-transactions {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.srw-admin-wrap .form-table {
+    margin-top: 10px;
+}
+
+.srw-admin-wrap .form-table th {
+    width: 120px;
+    padding-left: 0;
+    vertical-align: top;
+}
+
+.srw-admin-wrap .form-table td {
+    padding-right: 0;
+}
+
+.srw-admin-wrap .srw-admin-select,
+.srw-admin-wrap .srw-admin-amount,
+.srw-admin-wrap .srw-admin-textarea {
+    box-sizing: border-box;
+    max-width: 100% !important;
+}
+
+.srw-admin-wrap .srw-admin-select {
+    width: 600px !important;
+}
+
+.srw-admin-wrap .srw-admin-amount {
+    width: 220px !important;
+}
+
+.srw-admin-wrap .srw-admin-textarea {
+    width: 600px !important;
+    min-height: 110px;
+}
+
+.srw-admin-wrap .widefat {
+    min-width: 760px;
+}
+
+@media (max-width: 782px) {
+    .srw-admin-wrap .srw-admin-select,
+    .srw-admin-wrap .srw-admin-textarea,
+    .srw-admin-wrap .srw-admin-amount {
+        width: 100% !important;
+    }
+
+    .srw-admin-wrap .form-table th,
+    .srw-admin-wrap .form-table td {
+        display: block;
+        width: 100%;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .srw-admin-wrap .form-table th {
+        padding-bottom: 6px;
+    }
+
+    .srw-admin-wrap .widefat {
+        min-width: 760px;
+    }
+}

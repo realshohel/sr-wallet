@@ -69,6 +69,25 @@ if ( ! class_exists( 'WC_Gateway_SRW_Wallet' ) && class_exists( 'WC_Payment_Gate
 			$this->description = $this->get_option( 'description', __( 'Pay using your available wallet balance.', 'sr-wallet' ) );
 
 			add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
+			add_filter( 'woocommerce_payment_complete_order_status', array( $this, 'set_wallet_order_completed_status' ), 10, 3 );
+		}
+
+		/**
+		 * Make successfully paid SR Wallet orders completed immediately.
+		 * This is limited to this gateway and lets WooCommerce handle the
+		 * payment-complete lifecycle, stock reduction, and status transition.
+		 *
+		 * @param string        $status   Default status selected by WooCommerce.
+		 * @param int           $order_id Order ID.
+		 * @param WC_Order|false $order     Order object when available.
+		 * @return string
+		 */
+		public function set_wallet_order_completed_status( $status, $order_id = 0, $order = false ) {
+			if ( $order && $this->id === $order->get_payment_method() ) {
+				return 'completed';
+			}
+
+			return $status;
 		}
 
 		public function init_form_fields() {
